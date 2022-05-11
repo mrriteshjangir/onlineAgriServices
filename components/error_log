@@ -1,0 +1,7 @@
+[02-May-2022 09:32:01 asia/kolkata] PHP Notice:  Undefined variable: usrId in /home/extensio/public_html/components/soilTestReq.php on line 7
+[02-May-2022 09:32:04 asia/kolkata] PHP Notice:  Undefined index: aId in /home/extensio/public_html/components/soilTestReq.php on line 4
+[02-May-2022 09:32:04 asia/kolkata] PHP Notice:  Undefined variable: usrId in /home/extensio/public_html/components/soilTestReq.php on line 7
+[03-May-2022 00:33:52 asia/kolkata] PHP Notice:  Undefined variable: usrId in /home/extensio/public_html/components/soilTestReq.php on line 7
+[03-May-2022 09:08:57 asia/kolkata] PHP Notice:  Undefined variable: usrId in /home/extensio/public_html/components/soilTestReq.php on line 7
+[03-May-2022 09:09:00 asia/kolkata] PHP Notice:  Undefined index: aId in /home/extensio/public_html/components/soilTestReq.php on line 4
+[03-May-2022 09:09:00 asia/kolkata] PHP Notice:  Undefined variable: usrId in /home/extensio/public_html/components/soilTestReq.php on line 7

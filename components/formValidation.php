@@ -1,0 +1,123 @@
+<?php
+function signupValid()
+{
+    $errors = array();
+
+    // For Name Validation <--- Code Starts Here
+
+    if (!$_POST['name']) {
+        $errors['nameErr'] = "Name could not be empty";
+    } else if (!preg_match("#^[A-Za-z ]*$#", $_POST['name'])) {
+        $errors['nameErr'] = "Name can't be like this";
+    } else if (strlen($_POST['name']) <= 2) {
+        $errors['nameErr'] = "Name could not be less than 2 Characters";
+    } else if (strlen($_POST['name']) > 50) {
+        $errors['nameErr'] = "Name could not be more than 50 Characters";
+    }
+
+    // For Name Validation <--- Code Ends Here
+
+    // For Email Validation <--- Code Starts Here
+
+    if (!$_POST['email']) {
+        $errors['emailErr'] = "Email could not be empty";
+    } else if (!filter_var($_POST['email'], FILTER_VALIDATE_EMAIL)) {
+        $errors['emailErr'] = "Not a valid email structure";
+    } else if (strlen($_POST['email']) <= 10) {
+        $errors['emailErr'] = "Email could not be less than 10 Characters";
+    } else if (strlen($_POST['email']) > 100) {
+        $errors['emailErr'] = "Email could not be more than 100 Characters";
+    }
+
+    // For Email Validation <--- Code Ends Here
+
+
+    // For mobile Validation <--- Code Starts Here
+
+    if (!$_POST['mobile']) {
+        $errors['mobileErr'] = "mobile could not be empty";
+    } else if (!preg_match('/^[6-9]{1}[0-9]{9}+$/', $_POST['mobile'])) {
+        $errors['mobileErr'] = "Not a valid mobile structure";
+    } else if (strlen($_POST['mobile']) < 10) {
+        $errors['mobileErr'] = "mobile could not be less than 10 numbers";
+    } else if (strlen($_POST['mobile']) > 10) {
+        $errors['mobileErr'] = "mobile could not be more than 10 numbers";
+    }
+
+    // For mobile Validation <--- Code Ends Here
+
+
+    // For Password Validation <--- Code Starts Here
+
+    if (!$_POST['pass']) {
+        $errors['passErr'] = "Password could not be empty";
+    } elseif (!preg_match("#[0-9]+#", $_POST['pass'])) {
+        $errors['passErr'] = "Your Password Must Contain At Least 1 Number!";
+    } elseif (!preg_match("#[A-Z]+#", $_POST['pass'])) {
+        $errors['passErr'] = "Your Password Must Contain At Least 1 Capital Letter!";
+    } elseif (!preg_match("#[a-z]+#", $_POST['pass'])) {
+        $errors['passErr'] = "Your Password Must Contain At Least 1 Lowercase Letter!";
+    } elseif (!preg_match('/[\'^£$%&*()}{@#~?><>,|=_+¬-]/', $_POST['pass'])) {
+        $errors['passErr'] = "Your Password Must Contain At Least 1 Special Character !" . "<br>";
+    } else if (strlen($_POST['pass']) <= 6) {
+        $errors['passErr'] = "Password could not be less than 6 Characters";
+    } else if (strlen($_POST['pass']) >= 15) {
+        $errors['passErr'] = "Password could not be more than 15 Characters";
+    }
+    // For Password Validation <--- Code Ends Here
+
+    if (!$_POST['confPass']) {
+        $errors['confPassErr'] = "Password could not be empty";
+    }
+
+    return $errors;
+}
+
+function updateAcValid(){
+    $errors = array();
+
+    // For Name Validation <--- Code Starts Here
+
+    if (!$_POST['name']) {
+        $errors['nameErr'] = "Name could not be empty";
+    } else if (!preg_match("#^[A-Za-z ]*$#", $_POST['name'])) {
+        $errors['nameErr'] = "Name can't be like this";
+    } else if (strlen($_POST['name']) <= 2) {
+        $errors['nameErr'] = "Name could not be less than 2 Characters";
+    } else if (strlen($_POST['name']) > 50) {
+        $errors['nameErr'] = "Name could not be more than 50 Characters";
+    }
+
+    // For Name Validation <--- Code Ends Here
+
+    // For Email Validation <--- Code Starts Here
+
+    if (!$_POST['email']) {
+        $errors['emailErr'] = "Email could not be empty";
+    } else if (!filter_var($_POST['email'], FILTER_VALIDATE_EMAIL)) {
+        $errors['emailErr'] = "Not a valid email structure";
+    } else if (strlen($_POST['email']) <= 10) {
+        $errors['emailErr'] = "Email could not be less than 10 Characters";
+    } else if (strlen($_POST['email']) > 100) {
+        $errors['emailErr'] = "Email could not be more than 100 Characters";
+    }
+
+    // For Email Validation <--- Code Ends Here
+
+
+    // For mobile Validation <--- Code Starts Here
+
+    if (!$_POST['mobile']) {
+        $errors['mobileErr'] = "mobile could not be empty";
+    }else if (!preg_match('/^[6-9]{1}[0-9]{9}+$/', $_POST['mobile'])) {
+        $errors['mobileErr'] = "Not a valid mobile structure";
+    } else if (strlen($_POST['mobile']) < 10) {
+        $errors['mobileErr'] = "mobile could not be less than 10 numbers";
+    } else if (strlen($_POST['mobile']) > 10) {
+        $errors['mobileErr'] = "mobile could not be more than 10 numbers";
+    }
+
+    // For mobile Validation <--- Code Ends Here
+
+    return $errors;
+}
