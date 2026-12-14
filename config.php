@@ -5,7 +5,7 @@ $projectName = "Agri Services";
 
 $thisPageTitle = '';
 
-$servername = "localhost";
+
 
 function getLocation(){
     echo '
@@ -110,27 +110,12 @@ function getUserIpAddr()
     return $ip;
 }
 
-$apiKey = "495b4c597fd44fa0d2676614e9198571";
+$apiKey = (string) getenv('GEOLOCATION_API_KEY');
 
 $ip = getUserIpAddr(); // your ip address here
 
-if ($ip == '::1') {
-    $username = "root";
-    $password = "";
-    $dbname = "online_agri_services";
-} else {
-    $username = "extensio_agri";
-    $password = "CXfQZTpD33e27Lu";
-    $dbname = "extensio_agri-services";
-}
-
-// Create connection
-$conn = new mysqli($servername, $username, $password, $dbname);
-
-// Check connection
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
+// Deployment database settings are isolated from client-controlled IP headers.
+$conn = require __DIR__ . '/database.php';
 
 session_start();
 
