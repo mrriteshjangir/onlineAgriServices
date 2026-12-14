@@ -1,7 +1,8 @@
 <?php
 $dir=sys_get_temp_dir().'/smtp-ci-'.bin2hex(random_bytes(5));mkdir($dir);
 copy(__DIR__.'/../mail/index.php',$dir.'/index.php');
-file_put_contents($dir.'/class.phpmailer.php', <<<'STUB'
+mkdir($dir.'/smtp');
+file_put_contents($dir.'/smtp/PHPMailerAutoload.php', <<<'STUB'
 <?php
 #[AllowDynamicProperties]
 class PHPMailer {
