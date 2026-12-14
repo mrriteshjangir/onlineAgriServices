@@ -1,0 +1,38 @@
+name: Validate provider configuration
+on:
+  push:
+    branches: [cleanup/provider-config]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      mysql:
+        image: mysql:8
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
+          MYSQL_DATABASE: cleanup_ci
+        ports: ['127.0.0.1:3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping --silent"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    env:
+      DB_HOST: 127.0.0.1
+      DB_USER: root
+      DB_PASSWORD: ''
+      DB_NAME: cleanup_ci
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Lint PHP sources
+        run: find . -name '*.php' -print0 | xargs -0 -n 1 php -l
+      - name: Verify configuration behavior without contacting providers
+        run: php scripts/provider-config.test.php
+      - name: Verify environment database configuration
+        run: php scripts/database-config.test.php
